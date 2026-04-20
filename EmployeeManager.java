@@ -5,6 +5,10 @@ import java.util.*;
 public class EmployeeManager {
     public static void main(String[] args) {
         // Check arguments
+        if(args.length() != 1) {
+            System.out.println("Invalid arguments. Usage: java EmployeeManager [l|s|+name|?name|c|u name|d name]");
+            return;
+        }
         if (args[0].equals("l")) {
             System.out.println("Loading data ...");
         try {
@@ -26,8 +30,8 @@ public class EmployeeManager {
             System.out.println(l);
             String e[] = l.split(",");
             Random rand = new Random();
-            int idx = rand.nextInt(e.length);
-            System.out.println(e[idx]);
+            int index = rand.nextInt(e.length);
+            System.out.println(e[index]);
         } catch (Exception e) {}
             System.out.println("Data Loaded.");
         } else if (args[0].contains("+")) {
@@ -64,8 +68,8 @@ public class EmployeeManager {
             BufferedReader r = new BufferedReader(
             new InputStreamReader(
             new FileInputStream("employees.txt")));
-            String l = r.readLine();
-            char[] chars = l.toCharArray();
+            String name = r.readLine();
+            char[] chars = name.toCharArray();
             boolean inWord = false;
             int count = 0;
             for (char c : chars) {
